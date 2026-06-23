@@ -1,0 +1,45 @@
+<!-- <div class="chat-page"> -->
+<div class="trip-selector" style="margin-bottom: 15px;">
+    <label>Select Trip</label>
+    <select [(ngModel)]="currentTripId" (change)="onTripChange()">
+      <option *ngFor="let trip of trips" [value]="trip.id">
+        {{ trip.title }}
+      </option>
+    </select>
+  </div>
+  <div class="chat-header">
+    Team chat with 🤖 Safar AI 
+    <span class="subtitle">Discuss trip ideas with your team</span>
+  </div>
+
+  <div class="chat-messages">
+
+    <div *ngFor="let msg of messages">
+
+      <div *ngIf="msg.userId !== 13" class="message user">
+        <span class="username">{{ getMemberName(msg.userId) }}</span>
+        <p>{{msg.message}}</p>
+      </div>
+
+      <div *ngIf="msg.userId === 13" class="message bot">
+        <span class="username">Safar AI</span>
+        <p style="white-space: pre-line;">{{ parseBotResponse(msg.message) }}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="chat-input">
+
+    <input
+      [(ngModel)]="userInput"
+      placeholder="Type your message..."
+      (keyup.enter)="sendMessage()"
+    >
+
+    <button (click)="sendMessage()">Send</button>
+
+  </div>
+
+<!-- </div> -->

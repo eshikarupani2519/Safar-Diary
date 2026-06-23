@@ -1,0 +1,395 @@
+<!-- <div class="budget-page">
+
+  <h2>Trip Budget</h2>
+
+<div class="trip-selector">
+
+  <label>Select Trip</label>
+
+  <select
+    [(ngModel)]="selectedTripId"
+    (change)="onTripChange()">
+
+    <option
+      *ngFor="let trip of trips"
+      [value]="trip.id">
+
+      {{ trip.title }}
+
+    </option>
+
+  </select>
+
+</div>
+<div class="trip-selector">
+
+  <label>Destination</label>
+
+  <select
+    [(ngModel)]="selectedDestinationId">
+
+    <option
+      *ngFor="
+        let destination
+        of destinations
+      "
+      [value]="destination.id">
+
+      {{ destination.name }}
+
+    </option>
+
+  </select>
+
+</div>
+
+  <h3>Expenses</h3>
+
+  <table class="table">
+
+    <thead>
+      <tr>
+        <th>Expense</th>
+        <th>Notes</th>
+        <th>Amount</th>
+        <th>Paid By</th>
+        <th>Destination</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let expense of expenses; let i=index">
+
+        <td>{{expense.title}}</td>
+
+        <td>{{expense.notes}}</td>
+
+        <td>₹{{expense.amount}}</td>
+
+        <td>{{expense.paidByUserId}}</td>
+
+        <td>-</td>
+
+        <td style="display:flex;flex-direction:column;justify-content:center;">
+          <button (click)="editExpense(i)" class="edit-button">
+            Edit
+          </button>
+
+          <button (click)="deleteExpense(i)" class="delete-button">
+            Delete
+          </button>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+
+  <h3>Splitwise Summary</h3>
+
+<div class="splitwise budget-summary">
+
+  <div
+    class="card"
+    *ngFor="let balance of balances">
+
+    <h4>User {{ balance.userId }}</h4>
+
+    <p>Paid: ₹{{ balance.paid }}</p>
+
+    <p>Share: ₹{{ balance.share }}</p>
+
+    <p
+      [class.positive]="balance.balance > 0"
+      [class.negative]="balance.balance < 0">
+
+      <ng-container *ngIf="balance.balance > 0">
+        Gets Back: ₹{{ balance.balance }}
+      </ng-container>
+
+      <ng-container *ngIf="balance.balance < 0">
+        Owes: ₹{{ -balance.balance }}
+      </ng-container>
+
+      <ng-container *ngIf="balance.balance === 0">
+        Settled
+      </ng-container>
+
+    </p>
+
+  </div>
+
+</div>
+
+
+  <h3>Settlement</h3>
+
+ <div class="settlement">
+
+  <p
+    *ngFor="
+      let settlement
+      of settlements
+    ">
+
+    User
+    {{ settlement.fromUserId }}
+
+    →
+
+    pays
+    ₹{{ settlement.amount }}
+
+    to
+
+    User
+    {{ settlement.toUserId }}
+
+  </p>
+
+  <p *ngIf="settlements.length===0">
+
+    No settlements required
+
+  </p>
+
+</div>
+
+<div class="budget-container">
+  <h2>Trip Budget Dashboard</h2>
+
+
+  <div class="add-expense">
+    <label for="title">Title</label>
+    <input type="text" [(ngModel)]="newExpense.title" placeholder="Expense Title">
+    <label for="amount">Amount</label>
+    <input type="number" [(ngModel)]="newExpense.amount" placeholder="Amount">
+    <label for="amount">Notes</label>
+    <input type="text" [(ngModel)]="newExpense.notes" placeholder="Notes">
+    <button (click)="addExpense()">Add</button>
+  </div>
+
+ 
+  <div class="budget-progress">
+    <label>Total Budget: {{ totalBudget }} | Spent: {{ totalSpent }}</label>
+    <progress [value]="totalSpent" [max]="totalBudget" class="progress"></progress>
+  </div>
+
+
+ 
+  <div class="charts">
+    <div class="chart-container" style="height: 300px; width: 300px; margin: 0 auto; position: relative;">
+      <h3>Expenses by User</h3>
+      <canvas id="userExpenseChart"></canvas>
+    </div>
+  </div>
+</div> -->
+<div class="budget-page">
+
+  <h2>Trip Budget</h2>
+
+<div class="trip-selector">
+
+  <label>Select Trip</label>
+
+  <select
+    [(ngModel)]="selectedTripId"
+    (change)="onTripChange()">
+
+    <option
+      *ngFor="let trip of trips"
+      [value]="trip.id">
+
+      {{ trip.title }}
+
+    </option>
+
+  </select>
+
+</div>
+<div class="trip-selector">
+
+  <label>Destination</label>
+
+  <select
+    [(ngModel)]="selectedDestinationId">
+
+    <option
+      *ngFor="
+        let destination
+        of destinations
+      "
+      [value]="destination.id">
+
+      {{ destination.name || destination.location }}
+
+    </option>
+
+  </select>
+
+</div>
+
+  <h3>Expenses</h3>
+
+  <table class="table">
+
+    <thead>
+      <tr>
+        <th>Expense</th>
+        <th>Notes</th>
+        <th>Amount</th>
+        <th>Paid By</th>
+        <th>Destination</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let expense of expenses; let i=index">
+
+        <td>{{expense.title}}</td>
+
+        <td>{{expense.notes}}</td>
+
+        <td>₹{{expense.amount}}</td>
+
+        <td>{{ getMemberName(expense.paidByUserId) }}</td>
+
+        <td>{{ getDestinationName(expense.destinationId) }}</td>
+
+        <td style="display:flex;flex-direction:column;justify-content:center;">
+          <button (click)="editExpense(i)" class="edit-button">
+            Edit
+          </button>
+
+          <button (click)="deleteExpense(i)" class="delete-button">
+            Delete
+          </button>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+
+  <h3>Splitwise Summary</h3>
+
+<div class="splitwise budget-summary">
+
+  <div
+    class="card"
+    *ngFor="let balance of balances">
+
+    <h4>{{ getMemberName(balance.userId) }}</h4>
+
+    <p>Paid: ₹{{ balance.paid }}</p>
+
+    <p>Share: ₹{{ Math.round(balance.share )}}</p>
+
+    <p
+      [class.positive]="balance.balance > 0"
+      [class.negative]="balance.balance < 0">
+
+      <ng-container *ngIf="balance.balance > 0">
+        Gets Back: ₹{{ Math.round(balance.balance) }}
+      </ng-container>
+
+      <ng-container *ngIf="balance.balance < 0">
+        Owes: ₹{{ -balance.balance }}
+      </ng-container>
+
+      <ng-container *ngIf="balance.balance === 0">
+        Settled
+      </ng-container>
+
+    </p>
+
+  </div>
+
+</div>
+
+
+  <h3>Settlement</h3>
+
+ <div class="settlement " style="width: 80%;">
+
+  <p
+    *ngFor="
+      let settlement
+      of settlements
+    ">
+
+    {{ getMemberName(settlement.fromUserId) }}
+
+    →
+
+    pays
+    ₹{{ settlement.amount }}
+
+    to
+
+    {{ getMemberName(settlement.toUserId) }}
+
+  </p>
+
+  <p *ngIf="settlements.length===0">
+
+    No settlements required
+
+  </p>
+
+</div>
+
+<div class="budget-container">
+  <h2>{{ isEditing ? 'Edit Expense' : 'Add Expense Form' }}</h2>
+
+  <div class="add-expense">
+    <label for="title">Title</label>
+    <input type="text" [(ngModel)]="newExpense.title" placeholder="Expense Title">
+    
+    <label for="amount">Amount</label>
+    <input type="number" [(ngModel)]="newExpense.amount" placeholder="Amount">
+    
+    <label for="notes">Notes</label>
+    <input type="text" [(ngModel)]="newExpense.notes" placeholder="Notes">
+    <label>Date</label>
+      <input [(ngModel)]="newExpense.date" type="date" />
+     
+      <label>Start Time</label>
+      <input [(ngModel)]="newExpense.time" type="time" />
+      
+    <label for="paidBy">Paid By</label>
+    <select [(ngModel)]="newExpense.paidByUserId">
+      <option *ngFor="let member of members" [value]="member.id">
+        {{ member.name }} ({{ member.email }})
+      </option>
+    </select>
+    
+    <button *ngIf="!isEditing" (click)="addExpense()">Add</button>
+    
+    <div *ngIf="isEditing" style="display: inline-block;">
+      <button (click)="updateExpense()">Update</button>
+      <button (click)="cancelEdit()" style="margin-left: 5px; background-color: gray;">Cancel</button>
+    </div>
+  </div>
+
+  <div class="budget-progress">
+    <label>Total Budget: {{ totalBudget }} | Spent: {{ totalSpent }}</label>
+    <progress [value]="totalSpent" [max]="totalBudget" class="progress"></progress>
+  </div>
+
+
+  <div class="charts">
+    <div class="chart-container" style="height: 300px; width: 300px; margin: 0 auto; position: relative;">
+      <h3>Expenses by User</h3>
+      <canvas id="userExpenseChart"></canvas>
+    </div>
+  </div>
+</div>

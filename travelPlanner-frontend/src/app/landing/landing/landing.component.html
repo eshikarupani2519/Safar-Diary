@@ -1,0 +1,199 @@
+<div class="landing-wrapper" id="home">
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">🌍 Safar Diary</div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#trips">Trips</a></li>
+      <li><a href="#explore">Explore</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="login-btn" routerLink="/login">Login</button>
+      <button class="register-btn" routerLink="/register">Register</button>
+    </div>
+
+  </nav>
+
+
+  <!-- HERO -->
+
+  <div class="hero-section">
+
+    <div class="hero-left">
+
+      <h1>Never Stop <br> Exploring the World</h1>
+
+      <p>
+        Plan trips with friends, track budgets,
+        and let AI build your perfect itinerary.
+      </p>
+
+      <button class="explore-btn">Explore Trips</button>
+
+    </div>
+
+
+    <div class="hero-right">
+
+      <div class="card beach">
+        <span>BEACH</span>
+      </div>
+
+      <div class="card nature">
+        <span>NATURE</span>
+      </div>
+
+      <div class="card hotel">
+        <span>HOTEL</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- AIRPLANE -->
+
+  <div class="plane">✈</div>
+
+</div>
+
+
+
+<!-- TRIPS -->
+
+<section id="trips" class="trips-section">
+
+  <h2>Plan Your Trips</h2>
+
+  <div class="trip-cards">
+
+    <div class="trip-card">
+      🧭
+      <h3>Smart Itinerary</h3>
+      <p>AI generates travel plans.</p>
+    </div>
+
+    <div class="trip-card">
+      💰
+      <h3>Budget Tracker</h3>
+      <p>Track group expenses easily.</p>
+    </div>
+
+    <div class="trip-card">
+      👥
+      <h3>Travel With Friends</h3>
+      <p>Plan trips together.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- EXPLORE -->
+
+<section id="explore" class="explore-section">
+
+  <h2>Explore Destinations</h2>
+
+  <div class="explore-grid">
+
+    <div class="dest goa"><span>Goa</span></div>
+    <div class="dest bali"><span>Bali</span></div>
+    <div class="dest swiss"><span>Switzerland</span></div>
+    <div class="dest paris"><span>Paris</span></div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ABOUT -->
+
+<section id="about" class="about-section">
+
+  <h2>About TravelPlanner</h2>
+
+  <p>
+    TravelPlanner helps travelers organize trips, manage budgets,
+    explore destinations and capture memories with friends.
+  </p>
+
+
+  <!-- SOCIAL -->
+
+ 
+
+    <div class="socials">
+
+  <h3>Follow Us</h3>
+
+  <a href="https://instagram.com" target="_blank">Instagram</a>
+  <a href="https://twitter.com" target="_blank">Twitter</a>
+  <a href="https://facebook.com" target="_blank">Facebook</a>
+
+</div>
+
+  
+
+
+  <!-- REVIEW FORM -->
+
+  <div class="review-box">
+
+<h3>Leave a Review</h3>
+
+<input type="text" placeholder="Your Name">
+
+<textarea placeholder="Write your review"></textarea>
+
+<div class="stars">
+
+<span
+*ngFor="let star of [1,2,3,4,5]"
+(click)="setRating(star)"
+[class.active]="star <= rating"
+>
+★
+</span>
+
+</div>
+<button (click)="submitReview()">Submit Review</button>
+
+</div>
+
+
+
+<!-- POPUP -->
+
+<div class="popup" *ngIf="showPopup">
+
+  <div class="popup-content">
+
+    <h3>🎉 Thank You!</h3>
+
+    <p>Your review has been submitted.</p>
+
+    <button (click)="closePopup()">Close</button>
+
+  </div>
+
+</div>
+
+
+
+<footer class="footer">
+
+  <h3>🌍 TravelPlanner</h3>
+
+  <p>Plan smarter. Travel better.</p>
+
+</footer>

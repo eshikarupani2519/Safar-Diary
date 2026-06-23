@@ -1,0 +1,192 @@
+<!-- ADD TRIP BUTTON -->
+<div style="text-align:right;margin-bottom:15px;">
+  <button class="add-trip-btn" (click)="openTripForm()">+ Add Trip</button>
+</div>
+
+<!-- ADD TRIP POPUP -->
+<div class="trip-popup" *ngIf="showTripForm">
+
+  <div class="trip-popup-content">
+
+    <h3>{{isEditMode ? 'Edit Trip' : 'Add New Trip'}}</h3>
+
+    <form (ngSubmit)="isEditMode ? updateTrip() : addTrip()">
+
+      <label>Destination</label>
+      <input type="text" [(ngModel)]="newTrip.title" name="title" required>
+      <label>Total Budget</label>
+      <input type="number" [(ngModel)]="newTrip.totalBudget" name="totalBudget" required>
+      <label>Start Date</label>
+      <input type="date" [(ngModel)]="newTrip.startDate" name="startDate" required>
+
+      <label>End Date</label>
+      <input type="date" [(ngModel)]="newTrip.endDate" name="endDate" required>
+      <label>Team</label>
+
+      <select [(ngModel)]="newTrip.teamId" name="teamId" required>
+
+        <option [ngValue]="null" disabled>
+          Select Team
+        </option>
+
+        <option *ngFor="let team of teams" [ngValue]="team.id">
+
+          {{team.teamName}}
+
+        </option>
+
+      </select>
+      <div class="trip-form-buttons">
+        <button type="submit" class="add-trip-btn">Save Trip</button>
+        <button type="button" (click)="closeTripForm()">Cancel</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+<hr>
+<h3>Active Trips 🟢</h3>
+
+<table *ngIf="activeTrips.length>0" class="trip-table">
+
+  <thead>
+    <tr>
+      <!-- <th>#</th> -->
+      <th>Destination</th>
+      <th>Budget</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let trip of activeTrips; let i = index">
+
+      <!-- <td>{{i+1}}</td> -->
+      <td>{{trip.title}}</td>
+      <td>{{trip.totalBudget}}</td>
+      <td>{{trip.startDate}}</td>
+      <td>{{trip.endDate}}</td>
+
+      <td>
+        <button class="add-trip-btn" style="padding: 7px;margin:3px;" (click)="editTrip(trip)">Edit</button>
+        <button class="add-trip-btn" style="padding: 7px;margin:3px;" (click)="endTrip(trip.id)">End</button>
+        <button class="add-trip-btn" style="padding: 7px;margin:3px;" (click)="deleteTrip(trip.id)">Delete</button>
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>
+<div *ngIf="activeTrips.length==0" style="text-align: center;">No trips to show</div>
+<h3>Previous Trips ⚫</h3>
+
+<table *ngIf="previousTrips.length>0" class="trip-table">
+
+  <thead>
+    <tr>
+      <!-- <th>#</th> -->
+      <th>Destination</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let trip of previousTrips; let i = index">
+
+      <!-- <td>{{i+1}}</td> -->
+      <td>{{trip.title}}</td>
+      <td>{{trip.startDate}}</td>
+      <td>{{trip.endDate}}</td>
+
+      <td>
+        <button (click)="deleteTrip(trip.id)" class="add-trip-btn" style="padding: 7px;margin:3px;">Delete</button>
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>
+<div *ngIf="previousTrips.length==0" style="text-align: center;">No trips to show</div>
+<hr>
+
+<!-- MEMORY SECTION -->
+
+<div class="memory-section">
+
+  <h2>Trip Memories 📸</h2>
+
+  <div class="upload-box" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
+
+    <p>Drag & Drop photos here</p>
+    <p>or</p>
+
+    <label class="upload-btn">
+      Upload Photos
+      <input type="file" multiple accept="image/*" (change)="uploadPhotos($event)">
+    </label>
+
+  </div>
+
+  <div class="memory-board">
+
+    <div class="memory-card" *ngFor="let photo of tripPhotos; let i=index">
+
+      <button class="delete-btn" (click)="removePhoto(i); $event.stopPropagation()">✖</button>
+
+      <img [src]="photo.image">
+
+      <div class="memory-info">
+        <p>📍 {{photo.destination}}</p>
+        <p>📅 {{photo.date}}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<h3>Trip Timeline</h3>
+
+<div class="timeline">
+
+  <div class="timeline-item" *ngFor="let photo of tripPhotos">
+
+    <div class="timeline-date">
+      {{photo.date}}
+    </div>
+
+    <div class="timeline-content">
+
+      <img [src]="photo.image">
+
+      <p>📍 {{photo.destination}}</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TRIPS CARDS -->
+<div class="trip-cards">
+
+  <div class="trip-card" *ngFor="let trip of trips">
+
+    <h4>{{trip.destination}}</h4>
+
+    <p>📅 {{trip.startDate}} → {{trip.endDate}}</p>
+
+  </div>
+
+</div>

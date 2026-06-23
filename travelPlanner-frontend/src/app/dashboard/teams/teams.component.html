@@ -1,0 +1,146 @@
+<div class="teams-page">
+
+     <h2 class="page-title">Teams</h2>
+
+     <button class="add-team-btn" (click)="openCreateForm()">
+          ➕ Create Team
+     </button>
+
+     <div class="teams-grid">
+
+          <div class="team-card" *ngFor="let team of teams" [routerLink]="['/dashboard/teams', team.id]">
+
+               <h3>{{team.teamName}}</h3>
+
+               
+
+               <button class="view-btn" (click)="toggleMembers(team)">
+                    View Members
+               </button>
+
+               <div class="team-actions">
+
+                    <span class="edit" (click)="openEditForm(team)">✏</span>
+                    <span class="delete" (click)="deleteTeam(team.id)">🗑</span>
+
+               </div>
+
+
+               <!-- MEMBERS LIST-->
+
+               <div class="members" *ngIf="team.showMembers">
+
+                    <div class="member" *ngFor="let member of team.members; let i = index">
+
+                         <span class="member-name">
+                              👤 {{member.name}}
+                         </span>
+
+                         <div class="member-actions">
+                              <span class="edit" (click)="openEditMember(team, member)">✏</span>
+                              <span class="delete" (click)="removeMember(team, member.id)">🗑</span>
+                         </div>
+
+                    </div>
+
+                    <button class="add-member-btn" (click)="openAddMemberModal(team)">
+                         + Add Member
+                    </button>
+
+               </div>
+
+          </div>
+
+     </div>
+     <div class="team-modal" *ngIf="showMemberModal">
+
+  <div class="modal-content">
+
+    <h3>Add Member</h3>
+
+    <input [(ngModel)]="memberEmail" placeholder="Enter email" />
+
+    <div class="modal-actions">
+
+      <button (click)="addMemberToTeam()">Add</button>
+
+      <button (click)="closeMemberModal()">Cancel</button>
+
+    </div>
+
+  </div>
+
+</div>
+</div>
+<!-- CREATE / EDIT TEAM MODAL -->
+<div class="team-modal" *ngIf="showForm">
+
+  <div class="modal-content">
+
+    <h3>
+      {{ editMode ? 'Edit Team' :
+         isEditingMember ? 'Edit Member' :
+         'Create Team' }}
+    </h3>
+
+    <form [formGroup]="teamForm" (ngSubmit)="saveTeam()">
+
+      <!-- Team Name -->
+      <div class="form-group">
+
+        <label>
+          {{ isEditingMember ? 'Member Name' : 'Team Name' }}
+        </label>
+
+        <input
+          type="text"
+          formControlName="teamName"
+          placeholder="Enter team name"
+        />
+
+        <small
+          *ngIf="
+            teamForm.get('teamName')?.invalid &&
+            teamForm.get('teamName')?.touched
+          "
+          class="error"
+        >
+          This field is required
+        </small>
+
+      </div>
+
+      <!-- Trip Name (not shown while editing member) -->
+      
+
+      <div class="modal-actions">
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="teamForm.invalid"
+        >
+          {{
+            editMode
+              ? 'Update'
+              : isEditingMember
+              ? 'Save'
+              : 'Create'
+          }}
+        </button>
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="resetForm()"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

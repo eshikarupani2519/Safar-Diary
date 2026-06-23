@@ -1,0 +1,40 @@
+<div class="topbar">
+
+  <div class="topbar-left">
+    <h2>Dashboard</h2>
+  </div>
+
+  <div class="topbar-right">
+
+    <span class="icon">🔍</span>
+    <span class="icon">🔔</span>
+
+    <div class="user-menu">
+
+      <div class="user-box" (click)="toggleMenu()">
+        <span class="user-icon">👤</span>
+        <span>User</span>
+        <span class="arrow">▾</span>
+      </div>
+
+      <div class="dropdown" *ngIf="menuOpen">
+
+        <div class="dropdown-item" routerLink="/dashboard/profile">
+          Profile
+        </div>
+
+        <div class="dropdown-item" routerLink="/dashboard/settings">
+          Settings
+        </div>
+
+        <div class="dropdown-item logout" (click)="logout()">
+          Logout
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

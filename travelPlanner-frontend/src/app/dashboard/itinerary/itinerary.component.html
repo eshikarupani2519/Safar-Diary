@@ -1,0 +1,167 @@
+<select (change)="onTripChange($event)">
+  <option value="">-- Select Trip --</option>
+
+  <option *ngFor="let trip of trips" [value]="trip.id">
+    {{trip.title }}
+  </option>
+</select>
+<select (change)="onDestinationChange($event)">
+  <option value="">-- Select Destination --</option>
+
+  <option *ngFor="let dest of destinations" [value]="dest.id">
+    {{dest.name }}
+  </option>
+</select>
+<button (click)="openAddModal()" style="margin-left: 1rem;">
+  + Add Activity
+</button>
+<div class="itinerary-page" *ngIf="days.length>0">
+
+  <h2>Trip Journey</h2>
+
+
+
+  <div class="railway">
+
+    <div class="station" *ngFor="let day of days; let i=index" (click)="selectDay(i)">
+
+      <div class="circle" [class.active]="i === selectedDay">
+
+        {{i+1}}
+
+      </div>
+
+      <p>{{day.title}}</p>
+
+    </div>
+
+
+
+    <div class="train" [style.left.%]="(selectedDay / (days.length - 1)) * 100">
+
+      🚂
+
+    </div>
+
+  </div>
+
+
+
+  <div class="day-card">
+
+    <h3>{{days[selectedDay].title}}</h3>
+
+    <ul>
+
+      <li *ngFor="let act of days[selectedDay].activities">
+
+        {{act.text}}
+
+        <button (click)="openEditModal(act)">
+          ✏️
+        </button>
+
+        <button (click)="deleteActivity(act.id)" style="margin-left:5px;">
+          🗑️
+        </button>
+
+      </li>
+
+    </ul>
+
+
+
+  </div>
+
+</div>
+<div class="modal-backdrop" *ngIf="isModalOpen">
+
+  <div class="modal">
+
+    <h2>{{ isEditMode ? 'Edit Activity' : 'Add Activity' }}</h2>
+
+    <form [formGroup]="activityForm" (ngSubmit)="submitActivity()">
+
+      <label>Destination ID</label>
+      <br>
+      <select formControlName="destinationId">
+        <option value="">-- Select Destination --</option>
+
+        <option *ngFor="let d of destinations" [value]="d.id" (change)="onDestinationChange($event)">
+          {{ d.name }} ({{ d.location }})
+        </option>
+      </select>
+      <div class="error"
+        *ngIf="activityForm.get('destinationId')?.touched && activityForm.get('destinationId')?.invalid">
+        Destination is required
+      </div>
+      <label>Date</label>
+      <input formControlName="date" type="date" />
+      <div class="error" *ngIf="activityForm.get('date')?.touched && activityForm.get('date')?.invalid">
+        Date is required
+      </div>
+      <label>Start Time</label>
+      <input formControlName="startTime" type="time" />
+      <div class="error" *ngIf="activityForm.get('startTime')?.touched && activityForm.get('startTime')?.invalid">
+        Start time is required
+      </div>
+      <label>End Time</label>
+      <input formControlName="endTime" type="time" />
+      <div class="error" *ngIf="activityForm.get('endTime')?.touched && activityForm.get('endTime')?.invalid">
+        End Time is required
+      </div>
+      <label>Notes</label>
+      <input formControlName="notes" type="text" />
+
+      <div class="modal-actions">
+        <button type="submit" [disabled]="activityForm.invalid">
+          {{ isEditMode ? 'Update' : 'Create' }}
+        </button>
+
+        <button type="button" (click)="closeModal()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+<div class="ai-bot">
+
+  <!-- BOT BUTTON -->
+  <div class="bot-toggle" (click)="toggleBot()">
+    🤖
+  </div>
+
+  <!-- CHAT WINDOW -->
+  <div class="bot-window" *ngIf="botOpen">
+
+    <div class="bot-header">
+      Travel AI Assistant
+    </div>
+
+    <div class="bot-messages">
+
+      <div *ngFor="let msg of messages">
+
+        <div [ngClass]="msg.type">
+          {{msg.text}}
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="bot-input">
+
+      <input [(ngModel)]="userInput" placeholder="Ask something..." (keyup.enter)="sendMessage()" />
+
+      <button (click)="sendMessage()">Send</button>
+
+    </div>
+
+  </div>
+
+  <!-- </div> -->

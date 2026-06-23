@@ -1,0 +1,104 @@
+<select (change)="onTripChange($event)">
+  <option value="">-- Select Trip --</option>
+
+  <option *ngFor="let trip of trips" [value]="trip.id">
+    {{trip.title}} ({{trip.startDate}})
+  </option>
+</select>
+<!-- ADD TRIP BUTTON -->
+<button class="add-trip-btn" [disabled]="!selectedTripId" (click)="openDestinationForm()">
+  + Add Destination
+</button>
+
+<!-- ADD TRIP POPUP -->
+<div class="trip-popup" *ngIf="showDestinationForm">
+
+  <div class="trip-popup-content">
+
+    <h3>Add Destination</h3>
+
+    <form  (ngSubmit)="isEditMode ? updateDestination() : addDestination()">
+
+      <label>Name</label>
+      <input type="text" [(ngModel)]="newDestination.name" name="name" required>
+
+      <label>Type</label>
+      <input type="text" [(ngModel)]="newDestination.type" name="type" required>
+
+      <label>Location</label>
+      <input type="text"  [(ngModel)]="newDestination.location" name="location">
+
+      <label>Estimated Cost</label>
+      <input type="number" [(ngModel)]="newDestination.estimatedCost" name="estimatedCost">
+
+      <label>Notes</label>
+      <input type="text" [(ngModel)]="newDestination.notes" name="notes">
+
+      <label>Hotel</label>
+      <input type="text" [(ngModel)]="newDestination.hotel" name="hotel">
+
+      <div class="trip-form-buttons">
+        <button type="submit">Save</button>
+        <button type="button" (click)="closeDestinationForm()">Cancel</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<div id="map" style="height: 400px; width: 100%;"></div>
+<hr>
+
+<h3>Destinations Table</h3>
+
+<table class="dest-table" *ngIf="destinations.length > 0">
+
+  <thead>
+    <tr>
+
+      <th>Name</th>
+      <th>Type</th>
+      <th>Location</th>
+      <th>Estimated Cost</th>
+      <th>Notes</th>
+      <th>Hotel</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let dest of destinations; let i = index">
+
+      <td>{{dest.name}}</td>
+      <td>{{dest.type}}</td>
+      <td>{{dest.location}}</td>
+      <td>{{dest.estimatedCost || '-'}}</td>
+      <td>{{dest.notes || '-'}}</td>
+      <td>{{dest.hotel || '-'}}</td>
+      <td>
+  <button (click)="editDestination(dest)" style="background: #22c55e;border-radius:5px;color:white;border:2px solid #22c55e;margin:3px;">Edit</button>
+  <button (click)="deleteDestination(dest.id)" style="background: #22c55e;border-radius:5px;color:white;border:2px solid #22c55e">Delete</button>
+</td>
+    </tr>
+  </tbody>
+
+</table>
+
+<hr>
+
+<h3>Destinations Gallery</h3>
+<div class="gallery-container">
+  <div class="card" *ngFor="let dest of destinations; let i = index">
+    <div class="badge">{{i + 1}}</div>
+    <img [src]="dest.image" [alt]="dest.name" class="dest-img">
+    <div class="card-body">
+      <h4>{{dest.name}}</h4>
+      <a [href]="dest.url" target="_blank">Open in Maps</a>
+    </div>
+  </div>
+</div>
+
+

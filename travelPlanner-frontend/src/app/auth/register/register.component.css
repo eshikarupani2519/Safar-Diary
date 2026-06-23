@@ -1,0 +1,76 @@
+.auth-page{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+background-size:cover;
+background-position:center;
+font-family:'Poppins',sans-serif;
+}
+
+/* GLASS CARD */
+
+.auth-card{
+width:380px;
+padding:40px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+color:#0f172a;
+}
+
+.auth-card h2{
+margin-bottom:5px;
+}
+
+.auth-card p{
+margin-bottom:25px;
+font-size:14px;
+opacity:0.9;
+}
+
+/* INPUT */
+
+.input-group{
+margin-bottom:15px;
+}
+
+.input-group input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+/* BUTTON */
+
+.auth-btn{
+width:100%;
+padding:12px;
+border-radius:25px;
+border:none;
+background:#22c55e;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.auth-btn:hover{
+background:#16a34a;
+}
+
+/* FOOTER */
+
+.auth-footer{
+margin-top:20px;
+font-size:14px;
+text-align:center;
+}
+
+.auth-footer a{
+color:#22c55e;
+}
